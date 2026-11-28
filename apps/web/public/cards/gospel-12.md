@@ -15,8 +15,8 @@ tags: [saw, faith, ages-6-12, grown-ups, habits, closed-loop]
 llm: "none (on-device)"
 framework: "static-html"
 license: "MIT"
-demo_url: "./demos/gospel-12.html"
-repo_url: "https://github.com/wjlgatech/daniel-and-david/blob/main/apps/web/public/demos/gospel-12.html"
+demo_url: "https://futuremake.io/play/gospel-12.html"
+repo_url: "https://github.com/wjlgatech/agentic-portfolio/blob/main/public/play/gospel-12.html"
 ---
 
 ## How to run
@@ -26,6 +26,8 @@ week: read the passages, do the mission (or its small version), write when and w
 opens the next stage. The road fills as you go; the coach suggests one next move.
 
 ## Notes
+Lives on futuremake.io since 2026-11-28 (three-level design, animated dawn of 12 lamps, references, unbounded laps). `demos/gospel-12.html` here is a forwarding page that carries a saved road over in the URL fragment.
+
 Each stage compresses to one **first principle** and expands into a story, a mission and a say-back. The order
 follows Michael Rood, *The Chronological Gospels* (2013), labelled "Book"; his 70-week count is marked as debated.
 No book text is reproduced. Design choices rest on cited studies (habit formation, implementation intentions,
