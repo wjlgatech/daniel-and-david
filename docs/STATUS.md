@@ -31,6 +31,14 @@ bank and any student file never come here). Prototype live at <https://geometry-
 | ⏭ Next (agent) | Watch for answers the applier can't take on its own; scale past 10 golden cards once the keep-rate is ≥ 0.8; three "add a dimension" cards by 2026-11-21. |
 | ✋ Paul | **Direction:** where the pilot students are; ownership with the teacher in writing; who holds guardian consent. **Eval:** try it as a student. |
 
+## SAW training: Gospel 12 (12-week program)
+
+| | |
+|---|---|
+| ✅ Done | [Gospel 12](https://daniel-and-david.vercel.app/demos/gospel-12.html): 12 stages of Jesus' life in Michael Rood's order, each a first principle + story + mission (young recruit or grown-up hero) + small version + when-and-where plan + say-back; report → reflect closes the loop and opens the next stage; the road fills by level (did it · with someone · taught it); coach is plain rules; numbers only from reports; on-device. Tested in a browser at 390 and 1280 px. |
+| ⏭ Next (agent) | After 2 family weeks, read the copied summaries: which stage stalls, love share, level-3 count; then tune missions (a stalled mission gets a smaller version). |
+| ✋ Paul | **Eval:** start stage 1 this week with the boys (young recruit) and yourself (hero); after week 2, press "Copy my summary" and paste it to me. |
+
 ## SAW first principles: five demos for the boys
 
 | | |
