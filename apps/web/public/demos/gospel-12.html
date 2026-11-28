@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Gospel 12 — Walk the Life of Jesus in Order, One Act a Week</title>
+  <meta name="description" content="A 12-week SAW training program: walk the life of Jesus in the order of the Gospels, do one real act of love each week, report it, and watch the road fill. For young recruits (with a grown-up) and grown-up gospel heroes. On-device, no signup, no AI." />
+  <meta name="theme-color" content="#CC785C" />
+  <style>
+    :root{ --ink:#29261F; --muted:#6F665A; --paper:#FAF9F5; --paper2:#F0EEE6; --card:#fff;
+      --clay:#CC785C; --clay-dk:#B05730; --gold:#C7822E; --sage:#5B8C7B; --sage-lt:#EEF5F1; --line:#E6E0D2; --blue:#6a9bcc; }
+    *{box-sizing:border-box} html,body{margin:0;overflow-x:hidden}
+    body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);line-height:1.55}
+    h1,h2,h3{font-family:"Tiempos Text",ui-serif,"Iowan Old Style",Georgia,"Times New Roman",serif;font-weight:600;letter-spacing:-0.3px}
+    h2{font-size:23px;margin:4px 0 6px} h3{font-size:18px;margin:14px 0 4px}
+    button,input,textarea,select{font-family:inherit;accent-color:var(--clay)}
+    .wrap{max-width:720px;margin:0 auto;padding:0 16px 80px}
+    header{background:linear-gradient(158deg,#2b2620,#43342a 55%,#7c4a33 135%);color:#FAF9F5;padding:34px 16px 28px;text-align:center}
+    header .em{font-size:40px}
+    header h1{font-size:clamp(24px,5.6vw,36px);margin:8px auto 8px;max-width:620px}
+    header p{margin:0 auto;max-width:560px;opacity:.95}
+    .privacy{font-size:12.5px;color:#7a5230;text-align:center;padding:9px 16px;background:#FBF6EE;border-bottom:1px solid #E6D8C3}
+    .takeaway{background:var(--paper2);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:16px 0 4px;font-size:15px}
+    .takeaway b{color:var(--clay-dk)}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px;margin:16px 0;box-shadow:0 1px 2px rgba(41,38,31,.05);scroll-margin-top:12px}
+    .chips{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+    .chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:8px 14px;font-size:14px;font-weight:700;color:var(--ink);cursor:pointer}
+    .chip.on{border-color:var(--clay);background:#FBF1EC;color:var(--clay-dk)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:10px 18px;border:0;border-radius:999px;font-size:16px;font-weight:800;cursor:pointer;background:var(--clay);color:#FAF9F5}
+    .btn:hover{background:var(--clay-dk)} .btn:disabled{opacity:.45;cursor:not-allowed}
+    .btn.secondary{background:#fff;color:var(--clay-dk);border:1.5px solid var(--line);font-size:15px}
+    .muted{color:var(--muted);font-size:14px}
+    .tag{display:inline-block;font-size:11.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;border-radius:999px;padding:3px 10px;margin-right:6px}
+    .tag.scr{background:#EAF1F8;color:#3d6890} .tag.book{background:#FBF1EC;color:var(--clay-dk)} .tag.open{background:#F1EFE8;color:var(--muted)}
+    .road{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:8px}
+    .road svg{width:100%;height:auto;display:block}
+    .station{cursor:pointer}
+    .station:focus{outline:none} .station:focus .ring-bg{stroke:var(--blue)}
+    .ask{background:#FBF6EE;border-left:4px solid var(--gold);border-radius:8px;padding:10px 12px;margin:12px 0;font-weight:600}
+    .mission{background:var(--sage-lt);border:1px solid #CFE2D8;border-radius:12px;padding:10px 14px;margin:10px 0}
+    .mission .lvl{font-size:12px;font-weight:800;color:#2F5D4F;text-transform:uppercase;letter-spacing:.4px}
+    label.lab{font-weight:700;font-size:14px;margin:12px 0 6px;display:block}
+    textarea,input[type=text],input[type=number],input[type=date]{width:100%;font-size:16px;padding:10px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)}
+    input[type=number]{width:96px}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+    .stat{background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;cursor:pointer;text-align:left}
+    .stat .n{font-size:28px;font-weight:900;font-variant-numeric:tabular-nums}
+    .stat .k{font-size:13px;color:var(--muted);font-weight:700}
+    .stat .z2{display:none;font-size:13px;color:var(--muted);margin-top:6px}
+    .stat.open .z2{display:block}
+    .coach{border-left:4px solid var(--clay);background:#fff;border-radius:10px;padding:12px 14px;margin:10px 0;font-size:15.5px}
+    .coach b{color:var(--clay-dk)}
+    .zoom{display:flex;gap:6px;justify-content:flex-end;margin:6px 0}
+    .zoom button{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 12px;font-weight:700;font-size:13px;cursor:pointer}
+    .zoom button.on{border-color:var(--sage);background:var(--sage-lt)}
+    table{width:100%;border-collapse:collapse;font-size:13.5px}
+    th,td{text-align:left;padding:6px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+    .bars{display:flex;align-items:flex-end;gap:4px;height:90px;padding:6px 2px;border-bottom:1px solid var(--line)}
+    .bars div{flex:1;background:var(--clay);border-radius:4px 4px 0 0;min-height:2px;position:relative}
+    .bars div.love{background:var(--sage)}
+    .barlab{display:flex;gap:4px;font-size:11px;color:var(--muted)} .barlab span{flex:1;text-align:center}
+    .burst{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+    .burst span{position:absolute;top:-20px;font-size:22px;animation:fall linear forwards}
+    @keyframes fall{to{transform:translateY(110vh) rotate(360deg);opacity:.2}}
+    @media (prefers-reduced-motion: reduce){ .burst{display:none} .pulse{animation:none!important} }
+    .pulse{animation:pulse 1.8s ease-in-out infinite}
+    @keyframes pulse{50%{opacity:.45}}
+    footer{max-width:720px;margin:0 auto;padding:12px 16px 30px;color:var(--muted);font-size:13px;text-align:center}
+    a{color:var(--clay-dk)} .hidden{display:none!important}
+    details summary{cursor:pointer;font-weight:700}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="em">🛡️</div>
+    <h1>Gospel 12: walk the life of Jesus in order, and do one real act of love each week</h1>
+    <p>Most of us read the Gospels like spectators. Our bet: if you walk his life in order and do what he did, one small act a week, you become a son or daughter at war, not a hired hand and not a civilian.</p>
+  </header>
+  <div class="privacy">🔒 Everything you type stays on this device (saved only in this browser). No signup, no names, no AI, nothing is sent anywhere.</div>
+
+  <main class="wrap">
+    <div class="takeaway">
+      <b>Who it is for:</b> young recruits aged 6–12 (with a grown-up beside them) and grown-up gospel heroes. <b>What you do:</b> 12 stages, one a week: read the passages, do one mission, report it honestly, say what you learned. <b>What you leave with:</b> 12 acts you actually did, a road that filled up because of them, and one person you taught. <b>Stage:</b> Pilot, our family first.
+    </div>
+
+    <section class="card" id="start">
+      <h2>Who is training?</h2>
+      <div class="chips" id="modeChips">
+        <button class="chip" data-mode="young">🧒 Young recruit (6–12, with a grown-up)</button>
+        <button class="chip" data-mode="hero">🛡️ Grown-up hero (13+)</button>
+      </div>
+      <p class="muted" id="modeNote">Pick one to begin. You can switch any time; your log stays.</p>
+      <div class="ask"><b>Why "war"?</b> The fight is against lies, fear and evil, never against people (Ephesians 6:12). A <b>hired hand</b> runs when the wolf comes because he works for pay (John 10:12–13). A soldier who gets <b>tangled in civilian business</b> can't answer when he is called (2 Timothy 2:3–4). A son or daughter fights because they love the Father and the flock.</div>
+    </section>
+
+    <section class="card" id="dash">
+      <div class="zoom" role="group" aria-label="Zoom">
+        <button data-z="0">Glance</button><button data-z="1">Dashboard</button><button data-z="2">Detail</button>
+      </div>
+      <h2 id="z0">Your road</h2>
+      <p id="health" class="muted"></p>
+      <div class="road"><svg id="road" viewBox="0 0 360 300" role="img" aria-label="The 12-stage road"></svg></div>
+      <div id="z1">
+        <div class="grid" id="stats"></div>
+        <h3>Acts per week <span class="muted">(green = done out of love)</span></h3>
+        <div class="bars" id="bars"></div><div class="barlab" id="barlab"></div>
+      </div>
+      <div id="z2block">
+        <h3>Every report</h3>
+        <div style="overflow-x:auto"><table id="logtable"></table></div>
+      </div>
+      <div id="coachBox"></div>
+    </section>
+
+    <section class="card" id="week">
+      <div id="weekBody"></div>
+    </section>
+
+    <section class="card" id="report">
+      <h2>Report this week's act</h2>
+      <p class="muted">The loop: <b>plan → do → report → reflect</b>. A week is finished when you have one act reported and one sentence of what you learned. You can report the same mission again: each repeat counts.</p>
+      <label class="lab">Which mission did you do?</label>
+      <div class="chips" id="lvlChips">
+        <button class="chip" data-lvl="1">1 · I did it</button>
+        <button class="chip" data-lvl="2">2 · I did it with someone</button>
+        <button class="chip" data-lvl="3">3 · I taught someone and they did it</button>
+      </div>
+      <label class="lab">How many people did it reach?</label>
+      <input type="number" id="reach" min="0" max="999" value="1" />
+      <label class="lab">Why did you do it? (be honest; no one else sees this)</label>
+      <div class="chips" id="whyChips">
+        <button class="chip" data-why="love">❤️ Love for them or for God</button>
+        <button class="chip" data-why="duty">📋 Because I was supposed to</button>
+        <button class="chip" data-why="reward">🏅 For the points or praise</button>
+        <button class="chip" data-why="fear">😬 Fear of getting it wrong</button>
+      </div>
+      <label class="lab" for="what">What happened? (one line, no names)</label>
+      <input type="text" id="what" maxlength="200" placeholder="e.g. I sat with the kid who eats alone. He laughed at my joke." />
+      <label class="lab" for="learn">What did you learn about Jesus, or about yourself? (one sentence)</label>
+      <input type="text" id="learn" maxlength="200" placeholder="e.g. He went to the people others walked past." />
+      <p><button class="btn" id="save">Report it</button> <span id="saveMsg" class="muted"></span></p>
+    </section>
+
+    <section class="card">
+      <h2>How this works (for grown-ups)</h2>
+      <details><summary>The 12-week shape and why 12</summary>
+        <p>Each stage is one week: read the passages, do one mission, report it, say one thing you learned. A study of new habits (Lally et al., <i>European Journal of Social Psychology</i>, 2010) found a daily habit took a median of 66 days to become automatic. Twelve weeks is 84 days, so the program runs past that point. You move on when your loop is done, not when the calendar says so: go at your pace.</p>
+      </details>
+      <details><summary>Compress, then express: how each stage teaches</summary>
+        <p>Every stage moves back and forth between a short <b>first principle</b> (the law under the story, said in a sentence a 12-year-old can test) and its <b>expressions</b>: the story in Scripture, a mission you do with your hands, and a sentence you say back. Compressing the law shows you understand it, and expressing it shows you can live it. One without the other is either a slogan or a feeling.</p>
+      </details>
+      <details><summary>The tested evidence behind the design</summary>
+        <p><span class="tag" style="background:#EEF5F1;color:#2F5D4F">Evidence</span> Each design choice rests on a published study. The faith content is Scripture and is not claimed as a lab result.</p>
+        <ul>
+          <li><b>12 weeks:</b> in a study of new daily habits, the median time to automatic was 66 days, with a range of 18 to 254 (Lally, van Jaarsveld, Potts &amp; Wardle, <i>European Journal of Social Psychology</i> 40, 2010). Twelve weeks is 84 days.</li>
+          <li><b>"When and where" box:</b> plans in the form "when X, I will do Y" raised follow-through, with a medium-to-large effect (d ≈ 0.65) across 94 studies (Gollwitzer &amp; Sheeran, <i>Advances in Experimental Social Psychology</i> 38, 2006).</li>
+          <li><b>Level 3, teach it:</b> people who learn something in order to teach it, and then teach it, understand it better than people who only study it (Fiorella &amp; Mayer, <i>Contemporary Educational Psychology</i> 38, 2013).</li>
+          <li><b>The "why" question, and no points:</b> across 128 experiments, expected tangible rewards lowered people's own drive to do a task (Deci, Koestner &amp; Ryan, <i>Psychological Bulletin</i> 125, 1999). So this page counts what you did and never awards points or prizes. Love share is a mirror, not a score.</li>
+          <li><b>Stage 8, give what you have:</b> people given money to spend on others were happier by evening than people told to spend it on themselves (Dunn, Aknin &amp; Norton, <i>Science</i> 319, 2008).</li>
+          <li><b>Stage 7, fear:</b> facing a feared thing step by step, rather than avoiding it, is the core of exposure therapy, the best-supported treatment for anxiety (for example Craske et al., <i>Behaviour Research and Therapy</i> 58, 2014).</li>
+        </ul>
+        <p class="muted">What this page cannot measure: whether a heart changed. It sees only what you report. Report honestly, or the numbers lie to you.</p>
+      </details>
+      <details><summary>Where the order comes from, and what is debated</summary>
+        <p><span class="tag book">Book</span> The order of stages follows Michael Rood, <i>The Chronological Gospels</i> (2013), which aligns the four Gospels around the one miracle all four record, the feeding of the five thousand, and around the feasts of Leviticus 23. He counts a ministry of about 70 weeks; the "Book" notes below each stage give his placement.</p>
+        <p><span class="tag open">Open</span> His calendar and the 70-week length are one scholar's reconstruction; most harmonies give a ministry of about three years. The missions do not depend on who is right: the passages are the same in every count.</p>
+        <p><span class="tag scr">Scripture</span> Read the passages in your own Bible. This page quotes no book text and only a few short verse phrases.</p>
+      </details>
+      <details><summary>The coach and the numbers</summary>
+        <p>The coach is a set of plain rules on this device, not an AI. It reads your log and says one next move: plan if you have none, shrink a mission that stalled, level up a mission you repeated (do it with someone, then teach it), and check your "why" when most recent acts were for points or out of fear. Levels compound: a level-3 act means someone else can now do it without you.</p>
+        <p>Numbers: <b>stages finished</b> (out of 12), <b>acts</b>, <b>people reached</b>, <b>people taught</b> (level-3 acts), <b>love share</b> (acts marked love ÷ all acts), <b>week streak</b> (consecutive training weeks with an act). Each comes straight from your reports; open Detail to see every one.</p>
+      </details>
+      <p class="row" style="margin-top:12px">
+        <button class="btn secondary" id="copy">Copy my summary</button>
+        <button class="btn secondary" id="export">Download backup</button>
+        <label class="btn secondary" style="cursor:pointer">Restore backup<input type="file" id="import" accept="application/json" class="hidden" /></label>
+        <button class="btn secondary" id="reset">Start over</button>
+      </p>
+      <p class="muted" id="ioMsg"></p>
+    </section>
+  </main>
+  <footer>Part of SAW (Shepherd's Academy of War) training · <a href="../index.html">Daniel &amp; David</a> · <a href="../apps.html">All apps</a> · Data stays on this device.</footer>
+  <div class="burst" id="burst"></div>
+
+<script>
+(function(){
+  "use strict";
+  // ---- The 12 stages (our words; passages are references, the reader opens their own Bible) ----
+  var W = [
+    {t:"The promise kept on time", s:"Promise", law:"Trust follows a track record. God has kept his promises before, so hoping in the next one is reasonable, not wishful.", refs:"Luke 1–2 · Matthew 1–2", book:"Rood opens with the priest Zechariah's temple service and places the births at the feasts.",
+     see:"God kept a promise people had waited centuries for, and he started with an old couple everyone had written off.",
+     young:{m:"Find someone who gets left out. Make them a card or a drawing that says they matter.", mini:"Say one kind thing to someone who is often left out."},
+     hero:{m:"Name one person your circle has written off. Spend 20 minutes with them this week, with no agenda.", mini:"Send one honest message of blessing to someone written off."},
+     say:"God keeps his promises, and he starts with the people nobody expects."},
+    {t:"The wilderness test", s:"Wilderness", law:"Whatever you cannot say no to owns you. Freedom is trained one no at a time.", refs:"Luke 2:41–52 · Matthew 3–4", book:"Rood counts day 1 of the ministry from the baptism, then forty days in the wilderness.",
+     see:"Before any miracle, Jesus said no to food, fame and shortcuts, and answered each lie with Scripture.",
+     young:{m:"Pick one treat or screen to give up for 3 days. When you want it, say: “People don't live on bread alone” (Matthew 4:4).", mini:"Give it up for one afternoon and say the verse once."},
+     hero:{m:"Fast one thing you lean on (a meal, your phone at night, a habit) for 3 days. Answer each pull with one verse, out loud.", mini:"Fast it for one day and write down the lie you noticed."},
+     say:"Strength starts with saying no to the thing that owns you."},
+    {t:"Come and see", s:"Come & see", law:"People trust what they see more than what they are told. A life shown is stronger than an argument.", refs:"John 1:35–51 · Luke 5:1–11", book:"Rood places the first followers, Andrew, John and Peter, right after the forty days.",
+     see:"Jesus didn't argue people in. He said “come and see,” and they came.",
+     young:{m:"Invite one friend to something good: to play, to church, or to pray with you.", mini:"Ask one friend: “Can I pray for you?”"},
+     hero:{m:"Invite one person to come and see something real in your life: a meal, a prayer, a service you do.", mini:"Tell one person, in one sentence, why you follow Jesus."},
+     say:"You don't have to win an argument. You just say “come and see.”"},
+    {t:"The first sign and a question at night", s:"First sign", law:"Love notices a small need before it becomes a public shame, and makes room for an honest question.", refs:"John 2–3", book:"Rood places Nicodemus's night visit at the feast of Firstfruits.",
+     see:"His first sign saved a family's party from shame, and he welcomed a leader's honest questions after dark.",
+     young:{m:"Help at a family meal without being asked: set the table, pour drinks, clear up.", mini:"Do one job at dinner nobody asked you to."},
+     hero:{m:"Save someone's moment quietly: cover a need at a celebration or at work, and tell no one. Then make room for one honest question from someone.", mini:"Do one unseen act of help at a gathering."},
+     say:"Jesus cares about small embarrassments and big questions."},
+    {t:"The person everyone avoids", s:"The avoided", law:"Worth is given, not earned. He goes first to the people with the least status.", refs:"John 4–5", book:"Rood places the lame man at the pool of Bethesda at a feast in Jerusalem.",
+     see:"He talked with a woman others avoided and healed a man who had waited 38 years with no one to help.",
+     young:{m:"Sit with someone who is alone at lunch, at the park or at church.", mini:"Wave and say hi to someone who is alone."},
+     hero:{m:"Have one real conversation with someone your group avoids. Listen more than you speak.", mini:"Learn the name of one person you always walk past."},
+     say:"He goes straight to the people everyone else walks past."},
+    {t:"The Kingdom manual", s:"Kingdom rules", law:"Character is who you are when no one is watching, and how you treat someone who can hurt you.", refs:"Matthew 5–7", book:"Rood places the Sermon on the Mount early in the Galilee ministry.",
+     see:"Bless your enemies. Give in secret. Build on rock. The Kingdom runs on a different rulebook.",
+     young:{m:"Do one secret good deed that nobody finds out about (Matthew 6:3). Then pray for someone who was mean to you.", mini:"Pray one sentence for someone who was mean to you."},
+     hero:{m:"Do one good deed in secret, and bless one person who wronged you, by prayer or by a real kindness (Matthew 5:44).", mini:"Pray daily this week for one person who wronged you."},
+     say:"The Kingdom rewards what is done in secret and love for enemies."},
+    {t:"Storms and fear", s:"Storms", law:"Fear shrinks when you act and grows when you avoid. Courage is doing the thing while still afraid.", refs:"Mark 4:35–5:20", book:"Rood places the storm and the healed man of the Gerasenes in the Galilee season.",
+     see:"He slept in the storm, then spoke to it. He crossed the lake for one tormented man.",
+     young:{m:"When someone is scared this week, pray with them right then. Do one brave thing you have been avoiding.", mini:"Tell a grown-up one thing you are scared of, and pray about it together."},
+     hero:{m:"Face one fear you have avoided (a hard talk, a phone call, an apology). Pray with one frightened person.", mini:"Write the fear down and pray over it with one friend."},
+     say:"The storm obeys him, so fear doesn't get the last word."},
+    {t:"Five loaves: give what you have", s:"Five loaves", law:"What you give away can multiply through other people. What you hold onto stays the size it is.", refs:"John 6 · Mark 6:30–44", book:"Rood uses this miracle, the only one all four Gospels record, to line all four up in time: the middle of the ministry.",
+     see:"A boy gave his small lunch, and Jesus fed thousands with it. Small given is never small.",
+     young:{m:"Share your snack or lunch with someone, or help pack food for a family who needs it.", mini:"Share one snack today."},
+     hero:{m:"Give a real meal: cook for, pay for or deliver food to someone who needs it. Bring a partner.", mini:"Buy one meal for someone this week."},
+     say:"Give what you have. He multiplies it."},
+    {t:"Who do you say I am?", s:"Who is he?", law:"What you believe about him steers everything else you do. Answer it out loud and you find out what you believe.", refs:"Matthew 16–17", book:"Rood places Peter's answer and the Transfiguration after the bread miracle, as the road turns toward Jerusalem.",
+     see:"Jesus asked one question that matters more than any other, and Peter answered it.",
+     young:{m:"Tell your family at dinner, in your own words: who is Jesus to you?", mini:"Draw or write one sentence: who is Jesus to me?"},
+     hero:{m:"Give your one-minute answer to one person outside church: who Jesus is to you and what he changed.", mini:"Write your one-minute answer and read it out loud once."},
+     say:"Everyone has to answer it for themselves: who is he?"},
+    {t:"The shepherd, not the hired hand", s:"Shepherd", law:"Under threat, motive decides what you do. Pay keeps someone there only until it costs too much; love stays.", refs:"John 10 · Luke 10", book:"Rood places the Good Shepherd teaching at the winter Feast of Dedication (Hanukkah).",
+     see:"The hired hand runs when the wolf comes. The shepherd stays, and lays down his life.",
+     young:{m:"Do a kind job for a brother, sister or friend with no reward: no points, no thank-you needed.", mini:"Help someone today and don't tell anyone."},
+     hero:{m:"Help someone who can never pay you back (Luke 14:14), and stay when it costs you something.", mini:"Give one hour this week to someone who can't repay you."},
+     say:"Sons and daughters stay. Hired hands run."},
+    {t:"The lowest job, and the cross", s:"The cross", law:"To forgive is to cancel a debt by paying it yourself. Serving the least is how greatness works in this Kingdom.", refs:"John 13 · Matthew 26–27 · Luke 23:34", book:"Rood dates the last supper, the trial and the cross around Passover.",
+     see:"He washed feet, then forgave the men who nailed him to the cross.",
+     young:{m:"Do the job nobody wants (wash dishes, clean up a mess). Forgive someone and tell them.", mini:"Say “I forgive you” to someone, or ask a grown-up to help you say it."},
+     hero:{m:"Do the lowest job in your house or team, without being asked. Forgive one real debt, out loud or in writing.", mini:"Write the name of the person you need to forgive and pray it through."},
+     say:"Greatness is washing feet, and the cross is forgiveness."},
+    {t:"Risen, and sent", s:"Sent", law:"Teaching multiplies. Do it yourself and you reach one person; teach it and they reach the next.", refs:"Matthew 28 · John 20–21 · Acts 1", book:"Rood ends the Gospel story with the risen Jesus sending his followers out, and then follows the apostles.",
+     see:"He came back, cooked breakfast for the friends who ran, and sent them out to make more followers.",
+     young:{m:"Teach one thing you learned in these 12 weeks to a younger kid or a friend, and help them do one mission.", mini:"Tell one person your favourite story from the 12 weeks."},
+     hero:{m:"Teach one person this program's first mission and walk it with them. Then choose your next 12 weeks.", mini:"Tell one person what changed in you over 12 weeks."},
+     say:"Followers make followers. Now it is your turn to send."}
+  ];
+
+  // ---- Store seam (this device only) ----
+  var KEY="dd.gospel12.v1";
+  var Store={ load:function(){ try{ var s=JSON.parse(localStorage.getItem(KEY)||"null"); if(s&&Array.isArray(s.log)) return s; }catch(e){} return {mode:"",log:[],learn:{},plan:{},started:""}; },
+              save:function(s){ try{ localStorage.setItem(KEY,JSON.stringify(s)); return true; }catch(e){ return false; } } };
+  var S=Store.load(), view=0, sel={lvl:0,why:""}, zoom=1;
+  function $(id){return document.getElementById(id)}
+  function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;"}[c]})}
+  function today(){return new Date().toISOString().slice(0,10)}
+
+  // ---- Derived numbers (the only source of every figure on the page) ----
+  function actsIn(w){return S.log.filter(function(r){return r.week===w})}
+  function done(w){return actsIn(w).length>0 && !!(S.learn[w]||"").trim()}
+  function current(){for(var i=0;i<12;i++){if(!done(i))return i}return 12}
+  function levelOf(w){return actsIn(w).reduce(function(m,r){return Math.max(m,r.lvl)},0)}
+  function stats(){
+    var acts=S.log.length, reach=0, taught=0, love=0;
+    S.log.forEach(function(r){reach+=r.reach||0; if(r.lvl===3)taught+=Math.max(1,r.reach||0); if(r.why==="love")love++;});
+    var fin=0; for(var i=0;i<12;i++) if(done(i)) fin++;
+    // week streak: consecutive 7-day blocks (counted back from today) holding at least one act
+    var streak=0; if(acts){ var now=Date.parse(today()); for(var k=0;k<60;k++){ var hi=now-k*7*864e5, lo=hi-7*864e5;
+      var any=S.log.some(function(r){var t=Date.parse(r.date);return t>lo&&t<=hi}); if(any)streak++; else break; } }
+    return {acts:acts,reach:reach,taught:taught,love:love,loveShare:acts?Math.round(100*love/acts):0,fin:fin,streak:streak};
+  }
+
+  // ---- The coach: plain rules over the log, one next move ----
+  function coach(){
+    var c=current(), st=stats(), m=S.mode;
+    if(!m) return "<b>First move:</b> choose who is training, above.";
+    if(c===12) return "<b>All 12 stages finished.</b> You did "+st.acts+" acts and reached "+st.reach+" people. Last move: teach week 1 to someone and start a new 12 with them.";
+    var w=W[c], mm=w[m], acts=actsIn(c), recent=S.log.slice(-4);
+    var hire=recent.filter(function(r){return r.why==="reward"||r.why==="fear"}).length;
+    if(recent.length>=3 && hire*2>=recent.length) return "<b>Check your why.</b> "+hire+" of your last "+recent.length+" acts were for points or out of fear. A hired hand works for pay; a son or daughter works out of love (John 10:12–13). This week, do the mission where no one will ever know.";
+    var last=S.log.length?S.log[S.log.length-1].date:S.started;
+    var idle=last?Math.floor((Date.parse(today())-Date.parse(last))/864e5):0;
+    if(!acts.length && idle>=7) return "<b>Make it smaller.</b> It has been "+idle+" days since your last act. Do the small version of stage "+(c+1)+" today: "+esc(mm.mini);
+    var plan=(S.plan||{})[c];
+    if(!acts.length && !plan) return "<b>Next move, stage "+(c+1)+":</b> "+esc(mm.m)+" Now write when and where you'll do it, below the mission.";
+    if(!acts.length) return "<b>Your plan:</b> "+esc(plan)+". When it's done, report it.";
+    if(!(S.learn[c]||"").trim()) return "<b>Close the loop.</b> You did the act. Now write one sentence: what did you learn? Then stage "+(c+2>12?12:c+2)+" opens.";
+    var lv=levelOf(c);
+    if(lv<3) return "<b>Level up.</b> Do this mission again "+(lv===1?"with someone beside you (level 2).":"by teaching someone, then letting them do it (level 3).");
+    return "<b>Stage "+(c+1)+" is strong.</b> Move on when you're ready.";
+  }
+
+  // ---- Road: 12 stations on a winding path; each ring fills with the stage's level ----
+  function road(){
+    var pts=[], svg=$("road"), c=current(), h="";
+    for(var i=0;i<12;i++){ var row=Math.floor(i/4), col=i%4; if(row%2) col=3-col; pts.push([45+col*90, 50+row*100]); }
+    var d="M"+pts[0][0]+" "+pts[0][1];
+    for(var j=1;j<12;j++){ var a=pts[j-1], b=pts[j];
+      d+= (a[1]===b[1]) ? " L"+b[0]+" "+b[1] : " C"+(a[0]+(a[0]>180?50:-50))+" "+a[1]+" "+(b[0]+(b[0]>180?50:-50))+" "+b[1]+" "+b[0]+" "+b[1]; }
+    h+='<path d="'+d+'" fill="none" stroke="#E6E0D2" stroke-width="10" stroke-linecap="round"/>';
+    var R=24, C=2*Math.PI*R;
+    for(var k=0;k<12;k++){ var p=pts[k], lv=levelOf(k), fin=done(k), cur=(k===c);
+      var fill=fin?"#EEF5F1":(cur?"#FBF1EC":"#fff"), frac=lv/3;
+      h+='<g class="station" tabindex="0" role="button" aria-label="Stage '+(k+1)+': '+esc(W[k].t)+'" data-w="'+k+'">'+
+         '<circle class="ring-bg'+(cur?' pulse':'')+'" cx="'+p[0]+'" cy="'+p[1]+'" r="'+R+'" fill="'+fill+'" stroke="'+(cur?"#CC785C":"#D8D1C2")+'" stroke-width="3"/>'+
+         (lv?'<circle cx="'+p[0]+'" cy="'+p[1]+'" r="'+R+'" fill="none" stroke="#5B8C7B" stroke-width="6" stroke-dasharray="'+(C*frac).toFixed(1)+' '+C.toFixed(1)+'" transform="rotate(-90 '+p[0]+' '+p[1]+')" stroke-linecap="round"/>':'')+
+         '<text x="'+p[0]+'" y="'+(p[1]+6)+'" text-anchor="middle" font-size="17" font-weight="800" fill="'+(fin?"#2F5D4F":"#29261F")+'">'+(fin?"✓":(k+1))+'</text>'+
+         '<text x="'+p[0]+'" y="'+(p[1]+42)+'" text-anchor="middle" font-size="9.5" fill="#6F665A">'+esc(W[k].s)+'</text></g>';
+    }
+    svg.innerHTML=h;
+    Array.prototype.forEach.call(svg.querySelectorAll(".station"),function(g){
+      function go(){ view=+g.getAttribute("data-w"); renderWeek(); $("week").scrollIntoView({behavior:"smooth"}); }
+      g.addEventListener("click",go); g.addEventListener("keydown",function(e){if(e.key==="Enter"||e.key===" "){e.preventDefault();go();}});
+    });
+  }
+
+  function renderDash(){
+    var st=stats(), c=current();
+    $("health").innerHTML = !S.mode ? "Choose who is training to begin." :
+      (c===12 ? "All 12 stages finished. " : "Stage "+(c+1)+" of 12 · ") + st.acts+" acts · "+st.reach+" people reached · "+st.loveShare+"% out of love.";
+    road();
+    var cards=[
+      ["Stages finished",st.fin+" / 12","A stage is finished when it has one reported act and one sentence learned."],
+      ["Acts",st.acts,"Every report counts, including repeats."],
+      ["People reached",st.reach,"Sum of “how many people” over all reports."],
+      ["People taught",st.taught,"Level-3 acts: someone else can now do it without you."],
+      ["Love share",st.loveShare+"%",st.love+" of "+st.acts+" acts marked “love”. Hired hands work for pay; this is the number that says which you are."],
+      ["Week streak",st.streak,"Consecutive 7-day blocks, back from today, with at least one act."]
+    ];
+    $("stats").innerHTML=cards.map(function(x,i){return '<button class="stat" data-i="'+i+'"><div class="n">'+x[1]+'</div><div class="k">'+x[0]+'</div><div class="z2">'+x[2]+'</div></button>'}).join("");
+    Array.prototype.forEach.call($("stats").children,function(b){b.onclick=function(){b.classList.toggle("open")}});
+    var max=1, per=[]; for(var w=0;w<12;w++){ var a=actsIn(w); per.push([a.length,a.filter(function(r){return r.why==="love"}).length]); max=Math.max(max,a.length); }
+    $("bars").innerHTML=per.map(function(p){return '<div style="height:'+Math.round(80*p[0]/max)+'px;background:linear-gradient(to top,#5B8C7B '+(p[0]?Math.round(100*p[1]/p[0]):0)+'%,#CC785C 0)" title="'+p[0]+' acts, '+p[1]+' out of love"></div>'}).join("");
+    $("barlab").innerHTML=W.map(function(_,i){return "<span>"+(i+1)+"</span>"}).join("");
+    var rows=S.log.map(function(r){return "<tr><td>"+esc(r.date)+"</td><td>"+(r.week+1)+"</td><td>"+r.lvl+"</td><td>"+r.reach+"</td><td>"+esc(r.why)+"</td><td>"+esc(r.what||"")+"</td></tr>"}).reverse().join("");
+    $("logtable").innerHTML="<tr><th>Date</th><th>Stage</th><th>Level</th><th>Reach</th><th>Why</th><th>What happened</th></tr>"+(rows||'<tr><td colspan="6" class="muted">No reports yet.</td></tr>');
+    $("coachBox").innerHTML='<div class="coach">🧭 '+coach()+'</div>';
+    setZoom(zoom);
+  }
+  function setZoom(z){ zoom=z; try{history.replaceState(null,"","#z"+z)}catch(e){}
+    $("z1").classList.toggle("hidden",z<1); $("z2block").classList.toggle("hidden",z<2);
+    Array.prototype.forEach.call(document.querySelectorAll(".zoom button"),function(b){b.classList.toggle("on",+b.getAttribute("data-z")===z)});
+    if(z===2) Array.prototype.forEach.call(document.querySelectorAll(".stat"),function(b){b.classList.add("open")});
+  }
+
+  function renderWeek(){
+    var c=current(), w=W[view], m=S.mode||"hero", locked=view>c;
+    var mm=w[m], acts=actsIn(view);
+    $("weekBody").innerHTML=
+      '<p class="muted" style="margin:0">Stage '+(view+1)+' of 12'+(done(view)?' · ✓ finished':(view===c?' · this is your stage now':''))+'</p>'+
+      '<h2>'+esc(w.t)+'</h2>'+
+      '<div class="ask" style="border-left-color:#6a9bcc;background:#F3F7FB"><span class="tag scr" style="margin:0 6px 0 0">First principle</span>'+esc(w.law)+'</div>'+
+      '<p><span class="tag scr">Scripture</span> Read: <b>'+esc(w.refs)+'</b></p>'+
+      '<p>'+esc(w.see)+'</p>'+
+      '<p class="muted"><span class="tag book">Book</span>'+esc(w.book)+'</p>'+
+      (locked?'<div class="ask">Finish stage '+(c+1)+' first. Each stage builds on the one before.</div>':
+      '<div class="mission"><div class="lvl">This week\'s mission</div>'+esc(mm.m)+'</div>'+
+      '<div class="mission" style="background:#fff"><div class="lvl">Too big this week? The small version</div>'+esc(mm.mini)+'</div>'+
+      '<label class="lab" for="planW">When and where will you do it? (write it exactly: a plan like this makes you more likely to do it)</label>'+
+      '<input type="text" id="planW" maxlength="120" value="'+esc((S.plan||{})[view]||"")+'" placeholder="e.g. Tuesday at lunch, at the table by the window" />'+
+      '<div class="ask">Say it back: “'+esc(w.say)+'”</div>'+
+      (acts.length?'<p class="muted">Reported here so far: '+acts.length+' act'+(acts.length>1?'s':'')+', highest level '+levelOf(view)+'.</p>':'')+
+      '<label class="lab" for="learnW">What I learned this stage (one sentence; this closes the loop)</label>'+
+      '<input type="text" id="learnW" maxlength="200" value="'+esc(S.learn[view]||"")+'" placeholder="e.g. He starts with the people nobody expects." />'+
+      '<p><button class="btn secondary" id="saveLearn">Save what I learned</button></p>')+
+      '<p class="row"><button class="btn secondary" id="prev"'+(view===0?' disabled':'')+'>← Stage '+(view)+'</button> '+
+      '<button class="btn secondary" id="next"'+(view>=11?' disabled':'')+'>Stage '+(view+2)+' →</button></p>';
+    $("prev").onclick=function(){if(view>0){view--;renderWeek()}};
+    $("next").onclick=function(){if(view<11){view++;renderWeek()}};
+    if(!locked) $("planW").onchange=function(){ S.plan=S.plan||{}; S.plan[view]=$("planW").value.trim(); Store.save(S); renderDash(); };
+    if(!locked) $("saveLearn").onclick=function(){
+      var wasDone=done(view); S.learn[view]=$("learnW").value.trim(); Store.save(S);
+      if(!wasDone && done(view)){ burst(); if(view<11 && current()>view){ view=current()<12?current():view; } }
+      renderAll();
+    };
+    $("report").classList.toggle("hidden",locked||!S.mode);
+  }
+
+  function burst(){ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var b=$("burst"), e=["✨","🕊️","🍞","🐑","🛡️"]; for(var i=0;i<24;i++){ var s=document.createElement("span");
+      s.textContent=e[i%e.length]; s.style.left=Math.random()*100+"vw"; s.style.animationDuration=(1.6+Math.random()*1.6)+"s"; b.appendChild(s); }
+    setTimeout(function(){b.innerHTML=""},3500); }
+
+  function renderAll(){
+    Array.prototype.forEach.call(document.querySelectorAll("#modeChips .chip"),function(b){b.classList.toggle("on",b.getAttribute("data-mode")===S.mode)});
+    $("modeNote").textContent=S.mode==="young"?"Young recruit: do every mission with a grown-up beside you.":(S.mode==="hero"?"Grown-up hero: missions are bigger and cost something.":"Pick one to begin. You can switch any time; your log stays.");
+    renderDash(); renderWeek();
+  }
+
+  // ---- Events ----
+  Array.prototype.forEach.call(document.querySelectorAll("#modeChips .chip"),function(b){b.onclick=function(){
+    S.mode=b.getAttribute("data-mode"); if(!S.started) S.started=today(); Store.save(S); view=current()<12?current():11; renderAll(); }});
+  function pick(groupId,key,attr){ Array.prototype.forEach.call(document.querySelectorAll("#"+groupId+" .chip"),function(b){b.onclick=function(){
+    sel[key]=key==="lvl"?+b.getAttribute(attr):b.getAttribute(attr);
+    Array.prototype.forEach.call(document.querySelectorAll("#"+groupId+" .chip"),function(x){x.classList.toggle("on",x===b)}); }}); }
+  pick("lvlChips","lvl","data-lvl"); pick("whyChips","why","data-why");
+  $("save").onclick=function(){
+    if(view>current()){ $("saveMsg").textContent="Finish the earlier stage first."; return; }
+    if(!sel.lvl||!sel.why){ $("saveMsg").textContent="Pick a level and a why first."; return; }
+    var reach=Math.max(0,Math.min(999,parseInt($("reach").value,10)||0));
+    S.log.push({date:today(),week:view,lvl:sel.lvl,reach:reach,why:sel.why,what:$("what").value.trim().slice(0,200)});
+    if($("learn").value.trim()) S.learn[view]=$("learn").value.trim().slice(0,200);
+    var ok=Store.save(S); $("what").value=""; $("learn").value="";
+    $("saveMsg").textContent=ok?"Reported. Look at your road.":"Saved for this visit only (this browser blocks storage).";
+    if(done(view)) burst(); renderAll(); $("dash").scrollIntoView({behavior:"smooth"});
+  };
+  Array.prototype.forEach.call(document.querySelectorAll(".zoom button"),function(b){b.onclick=function(){setZoom(+b.getAttribute("data-z"))}});
+  $("copy").onclick=function(){ var st=stats(), lines=["Gospel 12 — my road","Stages finished: "+st.fin+"/12 · acts "+st.acts+" · reached "+st.reach+" · taught "+st.taught+" · love "+st.loveShare+"%"];
+    for(var i=0;i<12;i++) if(S.learn[i]) lines.push((i+1)+". "+W[i].t+": "+S.learn[i]);
+    var t=lines.join("\n"); if(navigator.clipboard) navigator.clipboard.writeText(t).then(function(){$("ioMsg").textContent="Copied."},function(){prompt("Copy this:",t)}); else prompt("Copy this:",t); };
+  $("export").onclick=function(){ var a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([JSON.stringify(S,null,1)],{type:"application/json"})); a.download="gospel-12-backup.json"; a.click(); $("ioMsg").textContent="Backup saved to your downloads. It never leaves your device unless you send it."; };
+  $("import").onchange=function(e){ var f=e.target.files[0]; if(!f) return; var r=new FileReader(); r.onload=function(){ try{ var s=JSON.parse(r.result); if(!Array.isArray(s.log)) throw 0; S={mode:s.mode||"",log:s.log,learn:s.learn||{},plan:s.plan||{},started:s.started||""}; Store.save(S); view=Math.min(current(),11); renderAll(); $("ioMsg").textContent="Backup restored."; }catch(x){ $("ioMsg").textContent="That file is not a Gospel 12 backup."; } }; r.readAsText(f); };
+  $("reset").onclick=function(){ if(confirm("Erase your whole road on this device?")){ S={mode:"",log:[],learn:{},plan:{},started:""}; Store.save(S); view=0; renderAll(); } };
+
+  var hz=(location.hash.match(/^#z([012])$/)||[])[1]; zoom=hz!=null?+hz:1;
+  view=Math.min(current(),11);
+  renderAll();
+})();
+</script>
+</body>
+</html>
