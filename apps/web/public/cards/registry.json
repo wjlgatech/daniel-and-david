@@ -113,8 +113,8 @@
       ],
       "llm": "none (on-device)",
       "framework": "static-html",
-      "demo_url": "./demos/gospel-12.html",
-      "repo_url": "https://github.com/wjlgatech/daniel-and-david/blob/main/apps/web/public/demos/gospel-12.html"
+      "demo_url": "https://futuremake.io/play/gospel-12.html",
+      "repo_url": "https://github.com/wjlgatech/agentic-portfolio/blob/main/public/play/gospel-12.html"
     },
     {
       "name": "KC Matchday Basecamp",
